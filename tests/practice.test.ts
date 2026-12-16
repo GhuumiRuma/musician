@@ -1,6 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { chooseHomeMidi, classify, foldOctave, orderRun, ScaleRun } from '../src/practice/run';
 import { HeldNoteCapture, describeRange } from '../src/practice/range';
+import { formatTime } from '../src/practice/storage';
+
+describe('formatTime', () => {
+  it('shows minutes and tenths of a second', () => {
+    expect(formatTime(0)).toBe('0:00.0');
+    expect(formatTime(5300)).toBe('0:05.3');
+    expect(formatTime(65000)).toBe('1:05.0');
+    expect(formatTime(-50)).toBe('0:00.0');
+  });
+
+  it('carries into the next minute instead of printing 60 seconds', () => {
+    expect(formatTime(59940)).toBe('0:59.9');
+    expect(formatTime(59960)).toBe('1:00.0');
+    expect(formatTime(119960)).toBe('2:00.0');
+  });
+});
 
 /** Drive a run at 60 fps with a voice function of time (ms). */
 function simulate(run: ScaleRun, voice: (t: number) => number | null, untilMs = 20000) {

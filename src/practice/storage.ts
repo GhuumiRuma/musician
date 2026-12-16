@@ -77,8 +77,9 @@ export function summarize(runs: RunRecord[]): ExerciseSummary[] {
 }
 
 export function formatTime(ms: number): string {
-  const total = Math.max(0, ms) / 1000;
-  const m = Math.floor(total / 60);
-  const s = total - m * 60;
+  // Whole tenths first, so 59.96 s carries into the minute instead of printing 0:60.0.
+  const tenths = Math.round(Math.max(0, ms) / 100);
+  const m = Math.floor(tenths / 600);
+  const s = (tenths % 600) / 10;
   return `${m}:${s.toFixed(1).padStart(4, '0')}`;
 }
